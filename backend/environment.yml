@@ -1,0 +1,9 @@
+name: csia
+channels:
+  - defaults
+dependencies:
+  - pandas
+  - colorama
+  - requests
+  - conda-forge::ta
+prefix: C:\Users\UserDefault\.conda\envs\csia
