@@ -25,7 +25,7 @@ PARAMETER_RANGES = {
     'trade_size': {'min': 0.001, 'max': 1.0, 'recommended': (0.01, 0.1)},
     'stop_loss': {'min': 0.005, 'max': 0.1, 'recommended': (0.01, 0.05)},#0.5% to 10% max loss
     'stop_profit': {'min': 0.005, 'max': 0.15, 'recommended': (0.015, 0.05)}, # 0.5% to 15% max profit
-    'rsi_buy_threshold': {'min': 10, 'max': 40, 'recommended': (25, 35)} # oversold territory
+    'rsi_buy_threshold': {'min': 10, 'max': 40, 'recommended': (25, 35)}, # oversold territory
     'rsi_sell_threshold': {'min': 60, 'max': 90, 'recommended': (65, 80)},# overbought territory
     'macd_buy_threshold': {'min': -0.01, 'max': 0.01, 'recommended': (-0.001, 0.001)},
     'macd_sell_threshold': {'min': -0.01, 'max': 0.01, 'recommended': (-0.001, 0.001)},
@@ -41,7 +41,7 @@ DEFAULT_THRESHOLDS = {
     'stop_loss': 0.02,# 2% stop loss
     'stop_profit': 0.025,  # 2.5% take profit
     'rsi_buy_threshold': 30,# oversold level
-    'rsi_sell_threshold': 70, # default overbought level
+    'rsi_sell_threshold': 70, # default overbought levelcls
     'macd_buy_threshold': 0.0, # neutral MACD level
     'macd_sell_threshold': 0.0, # neutral MACD level
     'position_size_usdt': 100.0, # 100 dollar default for  position

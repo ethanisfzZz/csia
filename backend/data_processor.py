@@ -19,21 +19,20 @@ def create_market_data_with_indicators(raw_data, indicator_window): #forces usin
     # get historical data needed for indicator calculation
     historical_data = get_historical_data()
     
-    # create temporary dataset that includes current data point for calculation,  
-    #ensures indicators are calculated with the most recent price included
+    # makes temporary dataset that includes current data point for calculation,  ensures indicators are calculated with the most recent price included
     temp_historical_data = historical_data.copy()
     current_data_point = {
         'datetime': raw_data['datetime'],
         'price': raw_data['price'],
         'volume': raw_data['volume'],
-        'rsi': None,  # will be calculated using historical context
-        'macd': None,  # will be calculated using historical context
-        'signal_line': None  # will be calculated using historical context
+        'rsi': None,  # USE HISTORICAL CONTEXT
+        'macd': None, # USE HISTORICAL CONTEXT
+        'signal_line': None  # USE HISTORICAL CONTEXT
     }
     temp_historical_data.append(current_data_point)
     
+    #calc  indicators using historical data + current point for accuracy
     rsi, macd, signal_line = calculate_technical_indicators(temp_historical_data, indicator_window)
-    # calculate indicators using historical data + current point for accuracy
     
     # create complete market data entry with all indicators populated
     market_data = {
@@ -47,7 +46,11 @@ def create_market_data_with_indicators(raw_data, indicator_window): #forces usin
     
     return market_data
 
-def save_market_data(market_data): #saving complete markmet data to CSV database
+
+
+
+#saving complete markmet data to CSV database
+def save_market_data(market_data): 
 
     if market_data is None:
         return False
@@ -59,18 +62,16 @@ def save_market_data(market_data): #saving complete markmet data to CSV database
         #  human-readable indicators info for logging
         indicators_info = ""
         if market_data['rsi'] is not None:
-            indicators_info += f" | RSI: {market_data['rsi']:.2f}" #2 dp for readability
+            indicators_info += f" | RSI: {market_data['rsi']:.2f}"  # 2 decimal places for readability
         if market_data['macd'] is not None:
-            indicators_info += f" | MACD: {market_data['macd']:.6f}"  # 6 dp for precision 
+            indicators_info += f" | MACD: {market_data['macd']:.6f}"  # 6 decimal places for precision
         if market_data['signal_line'] is not None:
-            indicators_info += f" | Signal: {market_data['signal_line']:.6f}"  
+            indicators_info += f" | Signal: {market_data['signal_line']:.6f}"  # 6 decimal places for precision
         
         # log successful save with price, volume, and indicator values
-        print("Market data saved:" Price={market_data['price']}, Volume={market_data['volume']}{indicators_info})
+        print("Market data saved: Price=" + str(market_data['price']) + ", Volume=" + str(market_data['volume']) + indicators_info)
         return True
         
     except Exception as e: #erro rhandling 
-        print("error saving  market data:" {e})
+        print("error saving  market data: " + str(e))
         return False
-
-        
